@@ -16,7 +16,9 @@ export async function GET(request: NextRequest) {
     ]);
 
     const globalFee = settings?.shippingFee ?? 2500;
-    const globalThreshold = settings?.freeShippingThreshold ?? 50000;
+    // No threshold (or 0) means delivery is never free. Free delivery is set
+    // per zone, e.g. Abuja only.
+    const globalThreshold = settings?.freeShippingThreshold || null;
 
     if (!zone || !zone.isActive) {
       // Fall back to global settings
@@ -29,7 +31,7 @@ export async function GET(request: NextRequest) {
 
     return NextResponse.json({
       price: zone.price,
-      freeShippingThreshold: zone.freeShippingThreshold ?? globalThreshold,
+      freeShippingThreshold: zone.freeShippingThreshold || globalThreshold,
       source: "zone",
     });
   } catch (error) {

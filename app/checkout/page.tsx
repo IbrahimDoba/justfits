@@ -114,8 +114,8 @@ export default function CheckoutPage() {
   // Shipping rate from zone config
   const [shippingRate, setShippingRate] = useState<{
     price: number;
-    freeShippingThreshold: number;
-  }>({ price: 3500, freeShippingThreshold: 50000 });
+    freeShippingThreshold: number | null;
+  }>({ price: 3500, freeShippingThreshold: null });
   const [isFetchingRate, setIsFetchingRate] = useState(false);
 
   // Live payments are paused — checkout hands the order off to WhatsApp instead.
@@ -123,7 +123,10 @@ export default function CheckoutPage() {
   // shop's Order buttons), with a safe fallback.
   const [whatsappNumber, setWhatsappNumber] = useState("2348149113328");
 
-  const shippingCost = totalPrice >= shippingRate.freeShippingThreshold ? 0 : shippingRate.price;
+  const shippingCost =
+    shippingRate.freeShippingThreshold != null && totalPrice >= shippingRate.freeShippingThreshold
+      ? 0
+      : shippingRate.price;
   const discountAmount = appliedReward
     ? Math.round((totalPrice * appliedReward.discountPercent) / 100)
     : 0;
@@ -1194,7 +1197,7 @@ export default function CheckoutPage() {
                     </div>
 
                     {/* Free Shipping Progress */}
-                    {shippingCost > 0 && formData.state && (
+                    {shippingCost > 0 && formData.state && shippingRate.freeShippingThreshold != null && (
                       <div className="mt-4 p-3 bg-amber-50 rounded-xl">
                         <p className="text-xs text-amber-800">
                           Add {formatPrice(shippingRate.freeShippingThreshold - totalPrice)} more for free shipping

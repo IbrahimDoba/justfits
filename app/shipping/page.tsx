@@ -75,7 +75,7 @@ export default function ShippingPage() {
                 </p>
                 <div className="bg-green-50 border border-green-200 rounded-lg p-4 mt-4">
                   <p className="text-green-800 font-medium">
-                    🎉 Free Shipping on orders above ₦50,000!
+                    Free delivery on orders above ₦60,000 within Abuja.
                   </p>
                 </div>
               </div>

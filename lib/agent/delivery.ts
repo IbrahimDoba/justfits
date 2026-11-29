@@ -21,7 +21,7 @@ export async function getDeliveryRules(): Promise<DeliveryRules> {
   ]);
   return {
     defaultFee: settings?.shippingFee ?? 2500,
-    freeDeliveryThreshold: settings?.freeShippingThreshold ?? 50000,
+    freeDeliveryThreshold: settings?.freeShippingThreshold || null,
     timeline:
       settings?.deliveryTimeline ??
       "3-5 business days within Lagos, 5-7 business days nationwide",
@@ -40,7 +40,7 @@ export function feeFor(state: NigerianState, rules: DeliveryRules) {
     state: state.slug,
     label: state.label,
     fee: zone?.price ?? rules.defaultFee,
-    freeDeliveryFrom: zone?.freeShippingThreshold ?? rules.freeDeliveryThreshold,
+    freeDeliveryFrom: zone?.freeShippingThreshold || rules.freeDeliveryThreshold,
     pickupCenters: getGuoCenters(state.slug).length,
   };
 }

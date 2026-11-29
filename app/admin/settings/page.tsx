@@ -83,7 +83,7 @@ export default function SettingsPage() {
             ...data,
             taxRate: (data.taxRate || 0).toString(),
             shippingFee: (data.shippingFee || 0).toString(),
-            freeShippingThreshold: (data.freeShippingThreshold || 0).toString(),
+            freeShippingThreshold: data.freeShippingThreshold ? data.freeShippingThreshold.toString() : "",
             bankName: data.bankName || "",
             bankAccountName: data.bankAccountName || "",
             bankAccountNumber: data.bankAccountNumber || "",
@@ -371,6 +371,7 @@ export default function SettingsPage() {
                 <label className="block text-sm font-medium text-gray-700 mb-1">
                   Free Shipping Above (₦)
                 </label>
+                <p className="text-xs text-gray-500 mb-1">Leave blank for no free shipping. Set it per state below instead.</p>
                 <input
                   type="number"
                   value={settings.freeShippingThreshold}
@@ -453,7 +454,7 @@ export default function SettingsPage() {
                           value={zone.freeShippingThreshold}
                           onChange={(e) => updateZone(zone.state, "freeShippingThreshold", e.target.value)}
                           disabled={!zone.isActive}
-                          placeholder={`${parseInt(settings.freeShippingThreshold || "50000").toLocaleString()} (global)`}
+                          placeholder={settings.freeShippingThreshold ? `${parseInt(settings.freeShippingThreshold).toLocaleString()} (global)` : "None"}
                           className="w-full pl-7 pr-3 py-1.5 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-black focus:border-transparent text-sm disabled:bg-gray-50 placeholder:text-gray-300"
                           min="0"
                         />
