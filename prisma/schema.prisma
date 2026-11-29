@@ -951,3 +951,41 @@ model AnalyticsEvent {
   @@index([productSlug])
   @@map("analytics_events")
 }
+
+// ============================================
+// SIZE FINDER + VIRTUAL TRY-ON
+// ============================================
+
+// Garment measurements for one shop product (the shop groups InventoryItem
+// rows by name, so this keys on that name). Without a row the size finder
+// falls back to lib/size/recommend.ts DEFAULT_CHART.
+model SizeChart {
+  id          String   @id @default(cuid())
+  productName String   @unique // = InventoryItem.name
+  fit         String   @default("REGULAR") // how the shirt is cut: SLIM | REGULAR | LOOSE
+  // [{ "size": "L", "chestCm": 55, "lengthCm": 74 }] — chestCm is the FLAT
+  // width armpit to armpit, lengthCm is shoulder-top to hem.
+  rows        Json
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@map("size_charts")
+}
+
+// One virtual try-on request. Used for per-user / global daily limits and to
+// see how many try-ons turn into sales. The customer's photo is never stored.
+model TryOnUsage {
+  id         String   @id @default(cuid())
+  userId     String?
+  ipHash     String
+  products   String[] // product names tried on
+  model      String
+  success    Boolean  @default(false)
+  durationMs Int?
+  error      String?
+  createdAt  DateTime @default(now())
+
+  @@index([userId, createdAt])
+  @@index([createdAt])
+  @@map("try_on_usage")
+}
