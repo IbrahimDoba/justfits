@@ -32,7 +32,7 @@ export function useProducts(options: UseProductsOptions = {}) {
   const {
     category = "all",
     sort = "featured",
-    limit = 50,
+    limit = 500,
     search = "",
     collection = "",
     enabled = true,
